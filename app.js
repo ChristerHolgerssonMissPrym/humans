@@ -749,7 +749,7 @@
   { const i = S.findIndex(x => x.id === "together"); S.splice(1, 0, ...S.splice(i, 1)); }
 
   // Newtons vagga – affärsaktivism och solidarisk kapitalism: energi in → den rör många → resultat ut → det kommer tillbaka
-  const CR = [["01", "we put energy in", "business activism"], ["02", "it moves through many", "people, clients, partners"], ["03", "a result swings out", "on the other side"], ["04", "and comes back", "stronger: solidarity capitalism"]].map(([n, a, b]) => [n, tr(a), tr(b)]);
+  const CR = [["01", "we put energy in", "business activism"], ["02", "it moves through many", "people, clients, partners"], ["03", "a result swings out", "on the other side"], ["04", "and comes back", "stronger, as solidarity capitalism"]].map(([n, a, b]) => [n, tr(a), tr(b)]);
   scene({
     id: "cradle", t: tr("solidarity capitalism"), hud: "dark", len: 4.2, wipe: "circle", card: { glyph: "∘∘∘", room: "#0a0806", light: true },
     html: `
@@ -1012,7 +1012,7 @@
     ...C.hero.quote.map(q => `> ${q}`), ``,
     `## ${C.commitment.h}`, ``, `${C.commitment.lead} ${C.commitment.body}`, ``, `*${plain(C.commitment.say)}*`, ``,
     `> ${C.quote.text}`, `> ${C.quote.src}`, ``,
-    `## ${tr("about us")}`, ``, tr("Miss P Aktiebolag (559455-8172) is a tech & engineering firm. Consultants, software commitments, your own recruitment, assignments brokered. As a partner, while we work to reform our industry."), ``,
+    `## ${tr("about us")}`, ``, tr("Miss P Aktiebolag (559455-8172) is a tech & engineering firm. We offer consultants, software commitments, help with your own recruitment and brokered assignments, always as a partner, while we work to reform our industry."), ``,
     `## ${tr("what this file is")}`, ``, ["A plain-text promise about how we behave", "when business gets difficult, and what", "we think people bring to the table now", "that the machines are getting good."].map(tr).join(" "), ``,
     `## ${tr("the actual job")}`, ``, ...JOB.map(([, t]) => `- ${t}`), ``,
     `## ${C.who.h}`, ``, ...C.who.p.flatMap(p => [p, ``]),
