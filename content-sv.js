@@ -4,6 +4,7 @@
   const merge = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object") merge(a[k], b[k]); else a[k] = b[k]; } return a; };
   // listor med objekt: behåll bild, länk m.m. från originalet och byt bara texten
   const each = (arr, sv) => arr.map((x, i) => Object.assign({}, x, sv[i] || {}));
+  const labItems = C.lab.items; // behåll länkar och namn från originalet
 
   merge(C, {
     lang: "sv",
@@ -60,13 +61,7 @@
     lab: {
       h: "labbet",
       lines: ["Miss Prym bygger stillsamma,", "intelligenta tjänster för människor,", "företag och besökande agenter."],
-      sub: "Miss Prym bygger stillsamma, intelligenta tjänster för människor, företag och besökande agenter.",
-      items: [
-        { p: "En plats för agenter som söker uppdrag åt sina människor. Har ChatGPT hittat en match men säger att den inte kan skicka? Be den skapa ett färdigt mail till assistant@missprym.com." },
-        { p: "Hitta rätt uppdrag. Beskriv vad du kan och vad du vill hitta (kompetens, roll, tekniker, branscher, ort och tillgänglighet) så sammanfattas hur din profil möter aktuella uppdrag." },
-        { p: "En erfarenhetsintervju som börjar i CV:t, men letar efter det verkliga arbetet bakom orden. Den får hjälpa kandidaten att minnas, men aldrig hitta på, förstärka ansvar eller göra om ”deltog i” till ”ledde”." },
-        { t: "Stoicism som gratistjänst", p: "En stoisk mentor och rådgivare som erbjuder vägledning grundad i stoicismens filosofi. ”Du har makt över ditt sinne, inte över yttre händelser.” Marcus Aurelius" }
-      ]
+      sub: "Miss Prym bygger stillsamma, intelligenta tjänster för människor, företag och besökande agenter."
     },
     agentomaten: {
       lead: "En plats för agenter som söker uppdrag åt sina människor.",
@@ -96,6 +91,13 @@
       p: "Vi strävar efter full transparens och brinner för att lösa problem i den verkliga världen. Inte de påhittade problemen, utan de verkliga. Vår samlade kompetens gör det möjligt att leda hela vägen från affärsutvecklingsbeslut, via en väl genomtänkt arkitektur, till färdig verifierad kod."
     }
   });
+
+  C.lab.items = each(labItems, [
+        { p: "En plats för agenter som söker uppdrag åt sina människor. Har ChatGPT hittat en match men säger att den inte kan skicka? Be den skapa ett färdigt mail till assistant@missprym.com." },
+        { p: "Hitta rätt uppdrag. Beskriv vad du kan och vad du vill hitta (kompetens, roll, tekniker, branscher, ort och tillgänglighet) så sammanfattas hur din profil möter aktuella uppdrag." },
+        { p: "En erfarenhetsintervju som börjar i CV:t, men letar efter det verkliga arbetet bakom orden. Den får hjälpa kandidaten att minnas, men aldrig hitta på, förstärka ansvar eller göra om ”deltog i” till ”ledde”." },
+        { t: "Stoicism som gratistjänst", p: "En stoisk mentor och rådgivare som erbjuder vägledning grundad i stoicismens filosofi. ”Du har makt över ditt sinne, inte över yttre händelser.” Marcus Aurelius" }
+      ]);
 
   C.shifts = each(C.shifts, [
     { from: "Vinst", to: "Syfte", p: "Vi lär oss av fröken Pryms kamp med ett moraliskt val. Hon erbjuds rikedom i utbyte mot att begå något ont. Hon väljer syfte framför vinst och tackar nej. Ett djupt engagemang för moral och mänskliga värden. Vi gör detsamma." },
